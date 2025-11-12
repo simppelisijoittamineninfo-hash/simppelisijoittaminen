@@ -1,0 +1,215 @@
+<footer>
+  <div class="footer-wrapper">
+    <!-- =======================
+         OSA 1 – KUVAUS
+         ======================= -->
+    <div class="footer-col">
+      <h3>Simppeli Sijoittaminen</h3>
+      <p>Simppeli Sijoittaminen auttaa sinua ymmärtämään sijoittamisen perusteet ja tekemään pitkäjänteisiä päätöksiä ilman turhia kuluja.</p>
+    </div>
+<!-- =======================
+     OSA 2 – UUTISKIRJE (Google Sheets + Proxy)
+     ======================= -->
+<div class="footer-col">
+  <div class="newsletter-box">
+    <h3>📩 Liity uutiskirjeeseen</h3>
+    <p>Tilaa maksuton uutiskirje ja saa ensimmäisenä sijoitusvinkkejä ja artikkeleita suoraan sähköpostiisi.</p>
+
+    <!-- ✅ Lomake ilman actionia -->
+    <form id="newsletterForm">
+      <label>
+        Sähköpostiosoite:
+        <input type="email" id="email" name="email" required>
+      </label>
+      <label>
+        Viesti (valinnainen):
+        <textarea id="message" name="message"></textarea>
+      </label>
+      <button type="submit">Liity</button>
+    </form>
+
+    <p id="successMessage" style="display:none;color:#f5c542;font-weight:bold;margin-top:10px;">
+      ✅ Kiitos! Saat pian e-kirjan sähköpostiisi.
+    </p>
+
+    <p style="color:#f5c542;font-weight:bold;margin-top:10px;">
+      Lähettämällä tämän lomakkeen hyväksyt tietojen tallennuksen uutiskirjelistalle.
+    </p>
+  </div>
+</div>
+
+<!-- ===========================================================
+     JS – Lähetys proxy-palvelimen kautta (ohittaa Neocities-eston)
+     =========================================================== -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const form = document.getElementById("newsletterForm");
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    try {
+      const response = await fetch("https://simppeli-proxy.vercel.app/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, message })
+      });
+
+      if (response.ok) {
+        document.getElementById("successMessage").style.display = "block";
+        form.reset();
+      } else {
+        alert("Virhe lähetyksessä. Tarkista asetukset.");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Lähetys epäonnistui. Tarkista yhteys tai proxy.");
+    }
+  });
+});
+</script>
+
+
+    <!-- =======================
+         OSA 3 – LINKIT
+         ======================= -->
+    <div class="footer-col">
+      <h3>Linkit</h3>
+      <ul>
+        <li><a href="index.html">Etusivu</a></li>
+        <li><a href="kuinka-mina-sijoitan.html">Kuinka minä sijoitan</a></li>
+        <li><a href="indeksirahastot.html">Indeksirahastot</a></li>
+        <li><a href="osakkeet.html">Yksittäiset osakkeet</a></li>
+        <li><a href="artikkelit.html">Artikkelit</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- =======================
+       ALAOSA
+       ======================= -->
+  <div class="footer-bottom">
+    <div class="bottom-left">
+      <a href="tietosuojaseloste.html">Tietosuojaseloste</a> |
+      <a href="kayttoehdot.html">Käyttöehdot</a> |
+      <a href="evasteet.html">Evästevalinnat</a> |
+      <a href="#" id="change-cookies">Muuta evästeasetuksia</a>
+    </div>
+    <div class="bottom-right">
+      <p>© 2025 Simppeli Sijoittaminen</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===========================================================
+     TYYLIT
+     =========================================================== -->
+<style>
+footer {
+  background: #000;
+  color: #fff;
+  font-size: 0.95rem;
+  padding: 2rem 1rem 1rem 1rem;
+  margin-top: 3rem;
+}
+.footer-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.footer-col h3 {
+  color: #f5c542;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-col li {
+  margin-bottom: .5rem;
+}
+.footer-col a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.footer-col a:hover {
+  color: #f5c542;
+}
+
+.newsletter-box {
+  background: #111;
+  border: 2px solid #f5c542;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 0 20px rgba(245,197,66,0.15);
+  text-align: left;
+}
+.newsletter-box input,
+.newsletter-box textarea {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.3rem;
+  margin-bottom: 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.newsletter-box button {
+  background: #f5c542;
+  color: #111;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+}
+.newsletter-box button:hover {
+  background: #ffdd66;
+}
+
+/* Alaosan linkit */
+.footer-bottom {
+  border-top: 1px solid #333;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  color: #aaa;
+  font-size: .9rem;
+}
+.footer-bottom a {
+  color: #aaa;
+  text-decoration: none;
+  margin-right: .6rem;
+}
+.footer-bottom a:hover {
+  color: #f5c542;
+}
+.bottom-left {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  align-items: center;
+}
+.bottom-right {
+  text-align: right;
+}
+@media (max-width: 700px) {
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: .5rem;
+  }
+  .bottom-right { text-align: center; }
+}
+</style>
